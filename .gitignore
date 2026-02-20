@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+*.egg
+
+# Node
+node_modules/
+frontend/dist/
+
+# Environment
+.env
+.env.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Audio outputs
+*.wav
+*.mp3
+!backend/tests/fixtures/*.wav
+
+# HuggingFace cache
+.cache/
+
+# Benchmark outputs
+benchmark_results.csv
+
+# Playwright MCP
+.playwright-mcp/
+
+# Test screenshots
+test-*.png
