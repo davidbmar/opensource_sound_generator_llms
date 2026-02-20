@@ -155,13 +155,23 @@ make frontend  # Vite dev server on :5173
 
 ### Usage
 
-1. Open http://localhost:5173
-2. Select a model from the grid (start with **AudioLDM** -- smallest at 0.8 GB)
-3. Click **Load Model** and watch the SSE progress (download, load, warm-up)
-4. Type a prompt describing the audio you want
-5. Click **Generate** (or Cmd+Enter) and watch the progress bar + elapsed timer
-6. Listen with the built-in player, download as WAV, or compare in the history table
-7. Try different models and prompts to build up the compare table
+1. Open http://localhost:5173 in your browser
+2. You'll see the model grid with 9 models across three categories (SFX, Music, Speech)
+3. **Load a model**: Click **Load Model** on any card. Start with **AudioLDM** (0.8 GB, fastest).
+   - First time: the model downloads from HuggingFace (~0.8-7 GB depending on model). You'll see real-time download progress.
+   - After download: the model loads into GPU/MPS memory and runs a warm-up inference.
+   - The green "active model" banner appears when ready.
+4. **Generate audio**: Type a prompt (e.g., "rain falling on a tin roof") and click **Generate** or press `Cmd+Enter`.
+   - You'll see a progress bar with step count and elapsed timer.
+   - Diffusion models (AudioLDM, Stable Audio) show ~20 steps. Speech models (Bark) show 3 stages.
+   - Generation takes 5-50 seconds depending on the model (see benchmark table above).
+5. **Listen and compare**: Audio plays in the built-in player with waveform visualization.
+   - Download the WAV file via the download button.
+   - Each generation is logged in the **Compare** table (right panel) showing generation time, audio duration, and RTF.
+   - Click any history entry to replay it.
+6. **Switch models**: Loading a new model auto-unloads the previous one. Only one model is in memory at a time.
+
+> **Tip**: For speech models, configure the speaker/voice in the Parameters panel. Bark supports 15+ speaker presets; Parler-TTS lets you describe the voice in natural language.
 
 ### Tests
 
